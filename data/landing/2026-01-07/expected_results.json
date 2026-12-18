@@ -1,0 +1,49 @@
+{
+  "business_date": "2026-01-07",
+  "customers": {
+    "rows_in_file": 1560,
+    "expected_valid": 1550,
+    "expected_rejected_rows": 10,
+    "expected_rejected_by_rule": {
+      "C01": 1,
+      "C02": 2,
+      "C03": 3,
+      "C04": 2,
+      "C05": 2
+    },
+    "new_customers": 25,
+    "changed_customers": 28
+  },
+  "accounts": {
+    "rows_in_file": 2607,
+    "expected_valid": 2597,
+    "expected_rejected_rows": 10,
+    "expected_rejected_by_rule": {
+      "A01": 1,
+      "A02": 2,
+      "A03": 2,
+      "A04": 2,
+      "A05": 1,
+      "A06": 1,
+      "A07": 1
+    },
+    "new_accounts": 46,
+    "closed_accounts": 10,
+    "dormant_accounts": 6
+  },
+  "transactions": {
+    "rows_in_file": 4016,
+    "expected_valid": 4000,
+    "expected_rejected_rows": 16,
+    "expected_rejected_by_rule": {
+      "T01": 1,
+      "T02": 2,
+      "T03": 3,
+      "T04": 3,
+      "T05": 2,
+      "T06": 5,
+      "T07": 3
+    },
+    "expected_valid_amount_total": "1611665.06"
+  }
+}

@@ -1,0 +1,7 @@
+product_code,product_name,product_type,is_lending
+CUR01,Personal Current Account,CURRENT,0
+CUR02,Business Current Account,CURRENT,0
+SAV01,Instant Access Savings,SAVINGS,0
+TD12,12-Month Term Deposit,TERM_DEPOSIT,0
+LN01,Personal Loan,LOAN,1
+LN02,SME Working Capital Loan,LOAN,1
