@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.pytest_cache/
+# Written by the failure-handling tests
+data/test_runs/

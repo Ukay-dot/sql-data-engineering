@@ -1,0 +1,8 @@
+transaction_type_code,description,direction
+DEPOSIT,Cash deposit,CR
+WITHDRAWAL,Cash withdrawal,DR
+TRANSFER_IN,Incoming transfer,CR
+TRANSFER_OUT,Outgoing transfer,DR
+CARD_PAYMENT,Debit card payment,DR
+FEE,Account fee,DR
+LOAN_REPAYMENT,Loan repayment,CR

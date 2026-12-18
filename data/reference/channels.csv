@@ -1,0 +1,7 @@
+channel_code,channel_name,is_digital
+BRANCH,Branch counter,0
+ATM,ATM,0
+MOBILE,Mobile app,1
+INTERNET,Internet banking,1
+POS,Card point of sale,0
+SYSTEM,System generated,0

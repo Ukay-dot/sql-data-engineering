@@ -1,0 +1,21 @@
+# Local SQL Server 2022 (Developer edition) for running the pipeline and tests.
+# The password is for a throwaway local container only; override it with
+# MSSQL_SA_PASSWORD in your shell or a .env file.
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: bankdw-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-LocalDev#Passw0rd}
+    ports:
+      - "1433:1433"
+    volumes:
+      # Landing files are read by BULK INSERT from inside the container.
+      - ./data:/data:ro
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$${MSSQL_SA_PASSWORD}" -Q "SELECT 1" -b -o /dev/null
+      interval: 5s
+      timeout: 5s
+      retries: 30

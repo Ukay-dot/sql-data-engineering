@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: Deploy and test against SQL Server 2022
+    runs-on: ubuntu-latest
+    env:
+      # Throwaway password for the CI container only.
+      MSSQL_SA_PASSWORD: CiOnly#Passw0rd2026
+      REQUIRE_DATABASE: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Start SQL Server
+        run: docker compose up -d --wait
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: SQL Server logs
+        if: failure()
+        run: docker compose logs sqlserver
